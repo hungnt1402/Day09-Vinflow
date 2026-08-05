@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vinflow"
+version = "0.1.0"
+description = "Multi-Agent E-commerce Dispute Resolution System"
+authors = [
+    { name = "VinFlow Team" }
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pandas>=2.0",
+    "openai>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
