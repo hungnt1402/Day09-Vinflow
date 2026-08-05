@@ -1,7 +1,7 @@
 from typing import Any, Dict, Protocol, Type, TypeVar
 from pydantic import BaseModel
 from vinflow.domain.case import CaseInput
-from vinflow.domain.handoffs import OrderProductHandoff
+from vinflow.domain.handoffs import DeliveryHandoff, OrderProductHandoff
 from vinflow.domain.repository import RepositoryProtocol
 
 T = TypeVar("T", bound=BaseModel)
@@ -25,4 +25,14 @@ class OrderProductAgentProtocol(Protocol):
         repository: RepositoryProtocol,
         llm: LLMClientProtocol,
     ) -> OrderProductHandoff:
+        ...
+
+
+class DeliveryAgentProtocol(Protocol):
+    async def investigate(
+        self,
+        case: CaseInput,
+        repository: RepositoryProtocol,
+        llm: LLMClientProtocol,
+    ) -> DeliveryHandoff:
         ...
